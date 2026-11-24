@@ -827,8 +827,10 @@ document.querySelectorAll("section[id]").forEach(s => obs.observe(s));
   function algumVideoTocando(){ return videos.some(v => !v.paused && !v.ended); }
   function tocarMusica(){
     if (mutadoPeloUsuario || algumVideoTocando()) return;
-    musica.play().then(atualizaBotao).catch(atualizaBotao);
+    // se um vídeo começar enquanto a música ainda está ligando, ela para logo em seguida
+    musica.play().then(() => { if (algumVideoTocando()) musica.pause(); atualizaBotao(); }).catch(atualizaBotao);
   }
+  function pararMusicaSeVideo(){ if (algumVideoTocando() && !musica.paused){ musica.pause(); atualizaBotao(); } }
 
   // Inicia ao abrir o site. Se o navegador bloquear o autoplay,
   // começa na primeira interação (clique, toque, tecla ou rolagem).
@@ -843,10 +845,12 @@ document.querySelectorAll("section[id]").forEach(s => obs.observe(s));
 
   // Vídeos: quando um toca, a música e os outros vídeos param.
   videos.forEach(v => {
-    v.addEventListener('play', () => {
+    const aoTocar = () => {
       videos.forEach(o => { if (o !== v && !o.paused) o.pause(); });
       musica.pause(); atualizaBotao();
-    });
+    };
+    v.addEventListener('play', aoTocar);
+    v.addEventListener('playing', aoTocar); // alguns navegadores de celular só avisam aqui
     // Quando nenhum vídeo estiver tocando, a música volta.
     const retomar = () => setTimeout(() => { if (!algumVideoTocando()) tocarMusica(); }, 300);
     v.addEventListener('pause', retomar);
@@ -857,8 +861,10 @@ document.querySelectorAll("section[id]").forEach(s => obs.observe(s));
     if (musica.paused){ mutadoPeloUsuario = false; tocarMusica(); }
     else { mutadoPeloUsuario = true; musica.pause(); atualizaBotao(); }
   });
-  musica.addEventListener('play', atualizaBotao);
+  musica.addEventListener('play', () => { pararMusicaSeVideo(); atualizaBotao(); });
   musica.addEventListener('pause', atualizaBotao);
+  // garantia: com vídeo tocando, a música nunca fica ligada
+  setInterval(pararMusicaSeVideo, 500);
 })();
 </script>
 </body>
