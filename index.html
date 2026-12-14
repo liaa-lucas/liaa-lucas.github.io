@@ -476,10 +476,10 @@
     <p class="intro">Cada versão nasceu de um problema encontrado nos dados da anterior. A linha do tempo abaixo é atualizada ao longo do semestre.</p>
     <div class="tempo" id="linha-do-tempo"></div>
 <h3 style="margin-top:44px" id="v13">Versão em construção: v1.3 <span class="pilula p-amarelo" style="font-size:.8rem;vertical-align:middle">em construção</span></h3>
-<p class="intro">Em construção desde 18/11/2026. O painel na nuvem já está no ar (08/12); as outras frentes seguem em estudo e ainda podem mudar.</p>
+<p class="intro">Em construção desde 18/11/2026. O painel na nuvem está no ar (08/12) e a detecção nova entrou em teste (09/12); a autorregulação é a próxima frente.</p>
 <div class="grade g2" style="margin-top:20px">
 <div class="cartao"><div class="ic">☁️</div><h3>Painel na nuvem ✅</h3><p>No ar desde 08/12: os responsáveis acompanham a sessão ao vivo, com conta por família e termo de consentimento. A criança entra no app com o próprio apelido e senha, e o app se atualiza pelo site. Durante a sessão, ela continua sem ser vigiada. O aviso no celular dos pais com o painel fechado fica para quando o projeto sair do plano gratuito.</p></div>
-<div class="cartao"><div class="ic">🎯</div><h3>Detecção mais certeira</h3><p>Já entraram: corpo à vista quando o rosto se esconde e sono com a cabeça baixa. Em estudo: corrigir os erros vistos nos dados rotulados: o "mundo da lua" com o rosto na zona, a zona que se destrava sozinha, o aviso de pouca luz e uma espera menor antes do primeiro chamado.</p></div>
+<div class="cartao"><div class="ic">🎯</div><h3>Detecção mais certeira ✅</h3><p>Em teste desde 09/12: sem tela de calibração (o app aprende a posição nos 2 primeiros minutos da sessão), zona que se destrava sozinha, chamado depois de 1 minuto de distração, aviso de pouca luz e matérias novas criadas pela criança. O "mundo da lua" com o rosto na zona (olho parado) está pronto no código, mas ficou desligado: volta na v1.4, depois de mais testes.</p></div>
 <div class="cartao"><div class="ic">🧭</div><h3>Autorregulação</h3><p>O ciclo planejar, monitorar, refletir e planejar de novo: a criança registra o que a tirou da tarefa e combina consigo mesma a próxima sessão. Os apoios saem aos poucos, até virar hábito.</p></div>
 <div class="cartao destaque"><div class="ic">🎮</div><h3>Jogo a partir do livro</h3><p>Ideia nova: usar o conteúdo do livro didático da tarefa do dia para criar um jogo curto, que motive a criança a continuar. Ainda é uma ideia, sem desenho pronto.</p></div>
 </div>
@@ -509,7 +509,7 @@
       <div class="cartao">
         <h3>Versão em uso</h3>
         <div class="num">v1.2.3 <small>· v1.3 em teste</small></div>
-        <p class="legenda">O Farol Monitor está na v1.2.3 (17/11, com o jogo no fim da sessão). A v1.3 roda como "Farol Teste" ao lado, já ligada ao painel na nuvem e atualizada pelo site.</p>
+        <p class="legenda">O Farol Monitor está na v1.2.3 (17/11, com o jogo no fim da sessão). A v1.3 roda como "Farol Teste" ao lado, ligada ao painel na nuvem, atualizada pelo site e, desde 09/12, com a detecção nova.</p>
       </div>
     </div>
 
@@ -528,8 +528,8 @@
         <h3>➡️ Próximos passos</h3>
         <ol class="limpa">
           <li>Revisar com o orientador o texto do termo de consentimento (hoje em rascunho).</li>
-          <li>Conferir no celular dela a entrada com o apelido e a primeira atualização chegando pelo site.</li>
-          <li>Seguir as próximas etapas da v1.3 (detecção e autorregulação).</li>
+          <li>Terminar os testes da detecção nova no celular (pouca luz, chamado com 1 minuto, matéria nova).</li>
+          <li>Seguir para a próxima etapa da v1.3: autorregulação.</li>
           <li>Na v1.4: nova bateria de testes, uma rodada com cada criança, e fechar as 3 h de gabarito (faltam ≈ 46 min).</li>
           <li>Depois: sinais novos (olhar, mão no caderno) e um modelo treinado no lugar da regra, separando treino e teste por sessão.</li>
         </ol>
@@ -629,7 +629,7 @@
 <tr><td><b>v1.2.1</b></td><td>06/11/2026</td><td>Rotulador com 10 opções fixas e texto livre; a regra de detecção é a mesma da v1.1.</td></tr>
 <tr><td><b>v1.2.2</b></td><td>14/11/2026</td><td>Revisão do código; presença pelo corpo (ombros e orelhas) quando o rosto vira.</td></tr>
 <tr><td><b>v1.2.3</b></td><td>17/11/2026</td><td>Jogo no fim da sessão (Obby dos Polígonos) e envio ao Drive corrigido.</td></tr>
-<tr><td><b>v1.3</b></td><td>em construção</td><td>Sessão em serviço próprio, sono com a cabeça baixa, painel na nuvem com contas da família e atualização do app pelo site.</td></tr>
+<tr><td><b>v1.3</b></td><td>em construção</td><td>Sessão em serviço próprio, sono com a cabeça baixa, painel na nuvem com contas da família, atualização do app pelo site e detecção nova (calibração dentro da sessão, chamado com 1 minuto).</td></tr>
 </table>
 <p class="legenda" style="margin-top:10px">As versões anteriores (v1.0 a v1.2) estão no Diário de bordo. A primeira <i>tag</i> do repositório é a v1.2.1.</p>
 </div>
@@ -703,8 +703,8 @@
    acrescente um item no FIM desta lista e ajuste ANDAMENTO.
    ========================================================= */
 const ANDAMENTO = {
-  atualizado: "08/12/2026",
-  status: "v1.3 em construção · painel na nuvem no ar",
+  atualizado: "09/12/2026",
+  status: "v1.3 em construção · detecção nova em teste",
   gabaritoHoras: 134/60, // horas de gabarito do pai (≈ 134 min)
   gabaritoMeta: 3
 };
@@ -794,13 +794,22 @@ const DIARIO = [
     itens: ["O celular manda a sessão para a nuvem a cada 5 s, sem mudar o CSV gravado no aparelho.",
             "Painel ao vivo: pose da cabeça contra a zona de estudo, sensores e quem está observando; a marcação do observador volta para o CSV.",
             "Conferido: uma sessão inteira igual no celular e na nuvem, segundo a segundo, e cada família só vê os próprios dados."] },
-  { data: "08/12", versao: "v1.3", titulo: "Nuvem no ar, contas da família e atualização sem cabo", atual: true,
+  { data: "08/12", versao: "v1.3", titulo: "Nuvem no ar, contas da família e atualização sem cabo",
     itens: ["O painel foi para a internet no plano gratuito do Firebase; a sessão real chega à tela em cerca de 1 s.",
             "Contas: o responsável cria a conta, aceita o termo de consentimento (ainda em rascunho) e cadastra a criança com um apelido de login e uma senha.",
             "No app entra a criança, com o apelido e a senha dela, ou o responsável, que grava como se fosse ela. O site é só dos responsáveis.",
             "Dois celulares ao mesmo tempo não se misturam mais na nuvem.",
             "O app se atualiza sozinho pelo site: avisa \"Tem Farol novo!\", um adulto aprova e o Android instala, sem cabo e nunca no meio da sessão."],
-    licao: "Para outras famílias usarem, o Farol precisa de conta própria, consentimento e atualização sem depender do computador do pai." }
+    licao: "Para outras famílias usarem, o Farol precisa de conta própria, consentimento e atualização sem depender do computador do pai." },
+  { data: "09/12", versao: "v1.3", titulo: "Detecção nova: sem tela de calibração", atual: true,
+    itens: ["Conferido: a criança entrou no app com o próprio apelido, e a primeira atualização chegou pelo site, sem cabo.",
+            "Acabou a tela de calibração: ela toca COMEÇAR e já estuda; nos 2 primeiros minutos o app aprende a posição dela, sem chamar nem perguntar.",
+            "A zona de estudo se ajusta sozinha se o rosto ficar 3 minutos visível em outro lugar.",
+            "O chamado vem depois de 1 minuto de distração (antes eram 2), e as perguntas-surpresa, a cada 15 a 20 minutos.",
+            "Aviso curto quando o quarto está escuro, sem impedir a sessão, e matérias novas criadas pela própria criança.",
+            "O \"olho parado\" (mundo da lua com o rosto na zona) ficou pronto, mas desligado: o primeiro teste mostrou que precisa de mais cuidado. Volta na v1.4.",
+            "No primeiro teste apareceu um erro: mexer o celular fazia o chamado tocar logo depois do aquecimento. Corrigido no mesmo dia."],
+    licao: "Testar no celular, mesmo com um adulto no lugar da criança, achou um erro que os 347 testes automáticos não pegaram." }
 ];
 
 /* ---------- não precisa mexer daqui para baixo ---------- */
